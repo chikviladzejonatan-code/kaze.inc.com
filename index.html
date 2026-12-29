@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>~KAZE.INC | Official Developer Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080c16;
+    --card: #111b2d;
+    --blue: #00d9ff;
+    --text: #ffffff;
+    --muted: #9baac0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #080c16ed;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #253047;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #b8c5d8;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.nav-button {
+    background: var(--blue);
+    color: #07101b;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 140px 20px 80px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #07517c55,
+            transparent 65%
+        );
+}
+
+.tag {
+    color: var(--blue);
+    border: 1px solid #00d9ff55;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    font-weight: 800;
+    animation: appear 1s ease;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 25px 0 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 27px;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #06101b;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 14px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px #00d9ff55;
+}
+
+.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #35445c;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* GENERAL SECTIONS */
+
+section.content {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+/* PROJECTS */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+    );
+    gap: 25px;
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid #24344c;
+    padding: 32px;
+    border-radius: 16px;
+    transition: .35s;
+}
+
+.project:hover {
+    transform: translateY(-9px);
+    border-color: var(--blue);
+    box-shadow: 0 15px 40px #00d9ff15;
+}
+
+.project-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #00d9ff17;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.project h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 100px;
+}
+
+.status {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 7px 13px;
+    border-radius: 20px;
+    color: #00e5a0;
+    background: #00e5a015;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.project .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* ABOUT */
+
+.about {
+    background: #0e1727;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.skill {
+    padding: 12px 20px;
+    border: 1px solid #263950;
+    border-radius: 8px;
+    color: var(--blue);
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 25px 0 30px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    border-top: 1px solid #263044;
+    text-align: center;
+    color: #8290a4;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: #121e31;
+    border: 1px solid var(--blue);
+    border-radius: 16px;
+    padding: 35px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.modal-box h2 {
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.modal-box p {
+    color: #b7c5d8;
+    line-height: 1.8;
+}
+
+.modal-box button {
+    margin-top: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    section.content {
+        padding: 75px 6%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">ARMATURE.</div>
+
+    <nav>
+        <a href="#home">მთავარი</a>
+        <a href="#projects">პროექტები</a>
+        <a href="#about">ჩემ შესახებ</a>
+        <a href="#contact">კონტაქტი</a>
+    </nav>
+
+    <a href="#projects" class="nav-button">
+        ჩემი აპლიკაციები
+    </a>
+
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="tag">
+        INDEPENDENT SOFTWARE DEVELOPER
+    </div>
+
+    <h1>
+        MY DIGITAL <span>WORLD.</span>
+    </h1>
+
+    <p>
+        კეთილი იყოს შენი მობრძანება ARMATURE-ში.
+        აქ ნახავ ჩემს მიერ შექმნილ აპლიკაციებს,
+        პროგრამებსა და ტექნოლოგიურ პროექტებს.
+        ჩემი იდეები რეალურ პროდუქტებად იქცევა.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#projects" class="btn">
+            აღმოაჩინე პროექტები ↓
+        </a>
+
+        <a href="#about" class="btn secondary">
+            ჩემ შესახებ
+        </a>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="content" id="projects">
+
+    <h2 class="section-title">
+        ჩემი აპლიკაციები
+    </h2>
+
+    <p class="section-subtitle">
+        პროექტები, რომლებიც მე შევქმენი.
+    </p>
+
+    <div class="projects">
+
+        <!-- JARVIS -->
+
+        <div class="project">
+
+            <div class="project-icon">🤖</div>
+
+            <h3>JARVIS AI</h3>
+
+            <p>
+                ჩემი პერსონალური ხელოვნური ინტელექტის
+                ასისტენტი. შექმნილია თანამედროვე
+                ტექნოლოგიებით და AI შესაძლებლობებით.
+            </p>
+
+            <div class="status">
+                ● ONLINE
+            </div>
+
+            <a
+                href="https://chikviladzejonatan-code.github.io/jarvisoriginalpriv/jarvis-final/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+            >
+                OPEN JARVIS ↗
+            </a>
+
+            <br><br>
+
+            <button
+                class="btn secondary"
+                onclick="showProject(
+                    'JARVIS AI',
+                    'JARVIS არის ჩემი პერსონალური AI ასისტენტი. აპლიკაციის გასახსნელად გამოიყენე OPEN JARVIS ღილაკი.'
+                )"
+                style="width:100%"
+            >
+                ABOUT PROJECT
+            </button>
+
+        </div>
+
+        <!-- EMERGENCY RADIO -->
+
+        <div class="project">
+
+            <div class="project-icon">📻</div>
+
+            <h3>Emergency Radio</h3>
+
+            <p>
+                საგანგებო სიტუაციებისთვის შექმნილი
+                ჩემი აპლიკაცია. შექმნილია მნიშვნელოვანი
+                ინფორმაციის ხელმისაწვდომობისთვის.
+            </p>
+
+            <div class="status">
+                ● MY PROJECT
+            </div>
+
+            <button
+                class="btn"
+                onclick="showProject(
+                    'Emergency Radio',
+                    'საგანგებო სიტუაციებისთვის შექმნილი აპლიკაცია. მისი ონლაინ ბმული მალე დაემატება.'
+                )"
+            >
+                ABOUT PROJECT
+            </button>
+
+        </div>
+
+        <!-- FUTURE PROJECTS -->
+
+        <div class="project">
+
+            <div class="project-icon">🚀</div>
+
+            <h3>Future Projects</h3>
+
+            <p>
+                ჩემი ახალი პროგრამები და
+                ტექნოლოგიური პროექტები მალე
+                გამოჩნდება ARMATURE-ზე.
+            </p>
+
+            <div class="status">
+                ● COMING SOON
+            </div>
+
+            <button
+                class="btn secondary"
+                onclick="showProject(
+                    'Future Projects',
+                    'ახალი პროექტები მალე დაემატება.'
+                )"
+            >
+                COMING SOON
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="content about" id="about">
+
+    <h2 class="section-title">
+        ჩემ შესახებ
+    </h2>
+
+    <p>
+        მე ვარ დამოუკიდებელი პროგრამისტი და
+        ტექნოლოგიების მოყვარული. ვქმნი სხვადასხვა
+        ტიპის პროგრამებსა და აპლიკაციებს.
+        ჩემი მიზანია საინტერესო იდეების
+        რეალურ ციფრულ პროდუქტებად გადაქცევა.
+    </p>
+
+    <div class="skills">
+
+        <div class="skill">Python</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">AI Development</div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="content contact" id="contact">
+
+    <h2 class="section-title">
+        Let's Connect.
+    </h2>
+
+    <p>
+        გაქვს შეკითხვა ჩემს პროექტებზე?
+        დამიკავშირდი.
+    </p>
+
+    <a
+        href="mailto:YOUR_EMAIL@example.com"
+        class="btn"
+    >
+        SEND MESSAGE ✉
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 <span>~KAZE.INC</span>.
+    ყველა უფლება დაცულია.
+
+</footer>
+
+<!-- PROJECT MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalText"></p>
+
+        <button
+            class="btn"
+            onclick="closeProject()"
+        >
+            დახურვა
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showProject(title, description) {
+
+    document.getElementById("modalTitle").textContent = title;
+
+    document.getElementById("modalText").textContent = description;
+
+    document.getElementById("modal").style.display = "flex";
+
+}
+
+function closeProject() {
+
+    document.getElementById("modal").style.display = "none";
+
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeProject();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeProject();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
